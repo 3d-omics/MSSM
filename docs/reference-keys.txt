@@ -113,6 +113,9 @@ colon-axis-1-g121eo306a-g121eo307a-g121eo308a
 fig-s19a
 fig-s19b
 fig-s19c
+morans-i-correlograms
+fig.-s6.2
+fig.-s6.3
 subspecies-segregation
 pangenome-genes-presenceabsence-suppl.fig.-12a
 lawsonibacter-strains-per-microsample-pie-chart-data

@@ -1104,7 +1104,7 @@ cat_taxa_plot <- ggplot(cat_taxa$plot_df,
 cat_taxa_plot
 ```
 
-```{r catalogues_taxa_heatmap, echo = TRUE, warning = FALSE, comments = "", message = FALSE}
+```{r catalogues_taxa_heatmap, echo = TRUE, warning = FALSE, comments = "", message = FALSE, fig.width = 12, fig.height = 16}
 species_presence <- cat_phylo_lg %>%
   filter(
     !is.na(species),
@@ -2851,6 +2851,31 @@ repl_o1_scatter_grid <- layout_extRLQ_scatter_grid(
 repl_o1_scatter_grid
 # ggsave("_illustrator/figS19c_repl_colon_axis1_scatters.pdf", repl_o1_scatter_grid,
        # width = 14, height = 4)
+```
+
+##### Moran's I correlograms 
+###### Fig. S6.2
+```{r correlograms_colon, echo = TRUE, message = FALSE, warning = FALSE, fig.height=4, fig.width=14}
+par(mfrow=c(1,3))
+plot(sp.correlogram(spatial_rlq_results_flipped$G121eO306A$nb1,spatial_rlq_results_flipped$G121eO306A$rlq_scores$AxcR1 ,order=7,method = "I"),
+     main="G121eO306A")
+plot(sp.correlogram(spatial_rlq_results_flipped$G121eO307A$nb1,spatial_rlq_results_flipped$G121eO307A$rlq_scores$AxcR1 ,order=7,method = "I"),
+     main="G121eO307A")
+plot(sp.correlogram(spatial_rlq_results_flipped$G121eO308A$nb1,spatial_rlq_results_flipped$G121eO308A$rlq_scores$AxcR1 ,order=7,method = "I"),
+     main="G121eO308A")
+par(mfrow=c(1,1))
+```
+
+###### Fig. S6.3
+```{r correlograms_caecum, echo = TRUE, message = FALSE, warning = FALSE, fig.height=4, fig.width=14}
+par(mfrow=c(1,3))
+plot(sp.correlogram(spatial_rlq_results_flipped$G121eI117A$nb1,spatial_rlq_results_flipped$G121eI117A$rlq_scores$AxcR1,order=7,method = "I"),
+     main="G121eI117A")
+plot(sp.correlogram(spatial_rlq_results_flipped$G121eI118B$nb1,spatial_rlq_results_flipped$G121eI118B$rlq_scores$AxcR1,order=7,method = "I"),
+     main="G121eI118B")
+plot(sp.correlogram(spatial_rlq_results_flipped$G121eI114B$nb1,spatial_rlq_results_flipped$G121eI114B$rlq_scores$AxcR1,order=7,method = "I"),
+     main="G121eI114B")
+par(mfrow=c(1,1))
 ```
 
 ### Subspecies Segregation

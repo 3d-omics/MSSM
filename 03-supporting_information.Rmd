@@ -164,9 +164,9 @@ fig_s1_2 <- s1_microsample_df %>%
       "a. Sequencing Yield \nPost-Quality Filtering" = "total_after_filtering.total_reads",
       "b. Reads Mapping \nMAG Catalogue (%)" = "mapmag_prokreads_pct",
       #"c. Reads \nDuplication Rate (%)" = "duplication.rate",
-      "d. Richness" = "richness",
-      "e. Neutral" = "neutral",
-      "f. Phylogenetic" = "phylogenetic"
+      "c. Richness" = "richness",
+      "d. Neutral" = "neutral",
+      "e. Phylogenetic" = "phylogenetic"
     ),
     section = recode(section,
       "Caecum right" = "Caecum",
@@ -191,7 +191,6 @@ fig_s1_2 <- s1_microsample_df %>%
   theme(legend.position = "bottom")
 
 fig_s1_2 
-
 ```
 No clear performance advantage was observed between methods L06 and L07 in caecum microsamples. Although L06 was initially selected, a subsequent experiment suggested that L07 may offer enhanced lysis performance in colon microsamples. 
 
@@ -206,9 +205,9 @@ s1_stat <- s1_microsample_df %>%
     `a. Sequencing Yield Post-Quality Filtering` = format_median_iqr(total_after_filtering.total_reads / 1000000),
     `b. Reads Mapping MAG Catalogue (%)`   = format_median_iqr(mapmag_prokreads_pct),
     #"c. Reads Duplication Rate (%)" = format_median_iqr(duplication.rate),
-    `d. Richness`     = format_median_iqr(richness),
-    `e. Neutral`       = format_median_iqr(neutral),
-    `f. Phylogenetic`  = format_median_iqr(phylogenetic),
+    `c. Richness`     = format_median_iqr(richness),
+    `d. Neutral`       = format_median_iqr(neutral),
+    `e. Phylogenetic`  = format_median_iqr(phylogenetic),
     .groups = "drop"
   ) %>%
   as.data.frame()
