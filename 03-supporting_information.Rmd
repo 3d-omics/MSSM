@@ -462,7 +462,7 @@ fig_s2_1b <- s2_dreamprep_df %>%
   # scale_y_continuous(trans="log10") +
   facet_wrap(~Range, scales = "free") +
   labs(
-    y = "nmol/μL",
+    y = "nmol/L",
     x = "",
   ) +
   geom_jitter(

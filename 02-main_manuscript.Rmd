@@ -1618,7 +1618,10 @@ figs_4 <- plot_pca(mssm_discriminative_obj$pca_result,
          sample_metadata = mssm_discriminative_metadata, 
          genome_metadata = macromag_genomemetadata, 
          custom_ggplot_theme = custom_ggplot_theme, 
-         order_colors, loadings_number = 20)
+         order_colors, loadings_number = 20,
+         samples_color_title = "Animal",
+         samples_shape_title = "Cryosection",
+         loadings_legend_title = "Taxonomy")
 figs_4
 ```
 

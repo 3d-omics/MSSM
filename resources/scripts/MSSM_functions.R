@@ -379,7 +379,10 @@ plot_pca <- function(df,
                      kde_exclude_outliers_from_fit = FALSE,
                      percent_outliers = 0.1,
                      outlier_shape = 4,
-                     outlier_size = 1.8) {
+                     outlier_size = 1.8,
+                     samples_color_title = NULL,
+                     samples_shape_title = NULL,
+                     loadings_legend_title = "Classification") {
   
   group_overlay <- match.arg(group_overlay)
   kde_contour_type <- match.arg(kde_contour_type)
@@ -410,25 +413,49 @@ plot_pca <- function(df,
     mutate(order_color = order_colors[order])
   
   shape_levels <- unique(as.character(stats::na.omit(scores[[samples_shape_metadata]])))
+  
+  # ggplot2 has only 5 fillable point shapes (21-25). With more levels they would be recycled
+  # (repeated symbols), so switch to ggstar, whose shapes are all fillable and distinct.
+  use_star <- length(shape_levels) > 5
+  # circle, square, triangle, rhombus, pentagon, hexagon, triangle down, pentagram, octagon, 4-point star, magen david, hexagonal star
+  star_shapes <- c(15, 13, 11, 12, 5, 6, 23, 1, 8, 14, 2, 24)
+  if (use_star && length(shape_levels) > length(star_shapes)) {
+    stop("plot_pca(): more than ", length(star_shapes), " levels in '", samples_shape_metadata, "'.")
+  }
   shape_values <- setNames(
-    rep(c(21, 24, 23, 22, 25), length.out = length(shape_levels)),
+    if (use_star) star_shapes[seq_along(shape_levels)] else rep(c(21, 24, 23, 22, 25), length.out = length(shape_levels)),
     shape_levels
   )
   
+  sample_points <- function(show_legend = NA) {
+    if (use_star) {
+      ggstar::geom_star(data = scores,
+                        aes(x = PC1, y = PC2,
+                            fill = .data[[samples_color_metadata]],
+                            starshape = .data[[samples_shape_metadata]]),
+                        size = 2, alpha = 0.8,
+                        color = "black", starstroke = 0.3,
+                        show.legend = show_legend)
+    } else {
+      geom_point(data = scores,
+                 aes(x = PC1, y = PC2,
+                     fill = .data[[samples_color_metadata]],
+                     shape = .data[[samples_shape_metadata]]),
+                 size = 2, alpha = 0.8,
+                 color = "black", stroke = 0.3,
+                 show.legend = show_legend)
+    }
+  }
+  
   p <- ggplot() +
-    geom_point(data = scores, 
-               aes(x = PC1, y = PC2, 
-                   fill = .data[[samples_color_metadata]],
-                   shape = .data[[samples_shape_metadata]]), 
-               size = 2, alpha = 0.8,
-               color = "black", stroke = 0.3) +
+    sample_points() +
     scale_fill_manual(
       values = samples_color_value,
-      name = samples_color_metadata,
+      name = if (is.null(samples_color_title)) samples_color_metadata else samples_color_title,
       drop = FALSE,
-      guide = guide_legend(override.aes = list(shape = 21, color = "black"))
+      guide = guide_legend(override.aes = if (use_star) list(starshape = 15, color = "black") else list(shape = 21, color = "black"))
     ) + 
-    scale_shape_manual(values = shape_values, drop = FALSE)
+    (if (use_star) ggstar::scale_starshape_manual(values = shape_values, drop = FALSE, name = samples_shape_title %||% samples_shape_metadata) else scale_shape_manual(values = shape_values, drop = FALSE, name = samples_shape_title %||% samples_shape_metadata))
   
   use_overlay <- group_overlay != "none"
   overlay_data <- NULL
@@ -612,15 +639,7 @@ plot_pca <- function(df,
     p <- p +
       ggnewscale::new_scale_fill() +
       scale_fill_manual(values = samples_color_value, guide = "none", drop = FALSE) +
-      geom_point(
-        data = scores,
-        aes(x = PC1, y = PC2,
-            fill = .data[[samples_color_metadata]],
-            shape = .data[[samples_shape_metadata]]),
-        size = 2, alpha = 0.8,
-        color = "black", stroke = 0.3,
-        show.legend = FALSE
-      )
+      sample_points(show_legend = FALSE)
   }
   
   p <- p +
@@ -629,7 +648,7 @@ plot_pca <- function(df,
                  aes(x = 0, y = 0, xend = PC1, yend = PC2, color = .data[[loadings_color_metadata]]),
                  arrow = arrow(length = unit(0.2, "cm")), 
                  size = 0.7, alpha = 0.9) +
-    scale_color_manual(name = "Classification", values = loadings_color_value) +
+    scale_color_manual(name = loadings_legend_title, values = loadings_color_value) +
     geom_text_repel(data = loadings, 
                     aes(x = PC1, y = PC2, label = .data[[loadings_taxon_level]]),
                     color = "black", size = 2, vjust = -0.5, alpha=0.7, max.overlaps = 20) +
