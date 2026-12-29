@@ -7,7 +7,7 @@ author:
 - Amalia Bogri^[University of Copenhagen, amalia.bogri@sund.ku.dk]
 - Antton Alberdi^[University of Copenhagen, antton.alberdi@sund.ku.dk]
 date: "`r Sys.Date()`"
-subtitle: https://doi.org/10.1101/2025.09.30.679663 
+subtitle: https://doi.org/10.1073/pnas.2600968124 
 site: bookdown::bookdown_site
 documentclass: book
 bibliography:
