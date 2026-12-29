@@ -1,5 +1,5 @@
 # 3D'omics | Micro-scale spatial metagenomics (MSSM)
-This webbook provides all the code used in the analyses for the study "Micro-scale spatial metagenomics: revealing high-resolution spatial biogeography of gut microbiomes". The project 3D'omics (http://www.3domics.eu) was Funded by European Union’s Horizon 2020 Research and Innovation programme. 
+This webbook provides all the code used in the analyses for the study "Microscale spatial metagenomics: Revealing high-resolution spatial biogeography of gut microbiomes". The project 3D'omics (http://www.3domics.eu) was Funded by European Union’s Horizon 2020 Research and Innovation programme. 
 <br> 
 
 ## Input data
